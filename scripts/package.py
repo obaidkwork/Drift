@@ -18,6 +18,8 @@ with ZipFile(target,'w',ZIP_DEFLATED) as archive:
             archive.write(file,Path('QA')/file.relative_to(root/'qa'))
     for file in sorted((root/'tests').glob('*.test.cjs')):
         archive.write(file,Path('QA/tests')/file.name)
+    for file in sorted((root/'branding').glob('drift-logo.*')):
+        archive.write(file,Path('branding')/file.name)
     archive.write(root/'README.md','README.md')
 with ZipFile(target) as archive:
     if archive.testzip():

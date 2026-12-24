@@ -338,13 +338,35 @@
     root.innerHTML=`<style>
     :host{all:initial;color-scheme:dark}*{box-sizing:border-box} [hidden]{display:none!important}
     .panel{font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f3fa;background:#191a20;border:1px solid #454452;border-radius:12px;box-shadow:0 10px 32px #0008;overflow:hidden;text-align:left}
-    header{display:flex;align-items:center;gap:6px;padding:9px 9px;border-bottom:1px solid #363640} .mark{width:24px;height:24px;border-radius:6px;background:#a991ff;color:#201733;display:grid;place-items:center;font-size:16px;font-weight:bold}.title{flex:1;font-weight:700;letter-spacing:-.3px}.badge{font-size:9px;letter-spacing:.8px;background:#30313a;color:#c7c7d4;padding:3px 6px;border-radius:4px}.badge.live{background:#30453a;color:#a4f3be}
+    header{display:flex;align-items:center;gap:6px;padding:9px 9px;border-bottom:1px solid #363640} .mark{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center}.mark svg{display:block;width:24px;height:24px}.title{flex:1;font-weight:700;letter-spacing:-.3px}.badge{font-size:9px;letter-spacing:.8px;background:#30313a;color:#c7c7d4;padding:3px 6px;border-radius:4px}.badge.live{background:#30453a;color:#a4f3be}
     button{font:inherit;cursor:pointer;background:#292b34;color:#f4f3fa;border:1px solid #484853;border-radius:7px;padding:8px 10px;text-align:center;min-height:34px}button:hover{background:#353745}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #b9a7ff;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.tiny{padding:2px 6px;min-height:24px;border:none;background:transparent;font-size:17px}.quick{flex:none;min-height:28px;padding:3px 8px;font-size:11px;font-weight:700;color:#191228;background:#b3a0ff;border-color:#b3a0ff;white-space:nowrap}.quick:hover{background:#cabbff}.mode-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px;color:#b9bbc6}.body{padding:12px}
     h2{font:650 17px/1.3 system-ui,sans-serif;margin:0 0 3px}.site{color:#aeb0bf;font-size:11px;margin-bottom:12px}
     .primary{background:#b3a0ff;color:#191228;font-weight:700;width:100%;border-color:#b3a0ff}.primary:hover{background:#cabbff}.nav{display:flex;gap:7px;margin-top:8px}.nav button{flex:1}
     .auto{border-top:1px solid #363640;margin-top:12px;padding-top:10px}.check{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}input{accent-color:#a991ff;width:16px;height:16px;margin:0}.select-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#b9bbc6;font-size:11px}select{font:inherit;color:#eeeef3;border:1px solid #454653;background:#292b34;border-radius:5px;max-width:150px;padding:6px}.status{margin-top:10px;font-size:11px;color:#bfc1cc;min-height:15px;overflow-wrap:anywhere}.hint{font-size:10px;color:#8d8f9d;margin-top:6px}
     </style><div class="panel" role="region" aria-label="Drift picture-in-picture controls">
-    <header><span class="mark" aria-hidden="true">▣</span><span class="title">Drift</span><span class="badge" id="badge">IDLE</span><button class="quick" id="quick" type="button" aria-label="Open Picture-in-Picture">PiP ↗</button><button class="tiny" id="min" type="button" aria-label="Minimize controls">−</button><button class="tiny" id="close" type="button" aria-label="Close Drift">×</button></header>
+    <header><span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="66 66 388 388" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="140.293" y="73" width="260" height="260" rx="50" transform="rotate(15 140.293 73)" fill="#202020"/>
+<g filter="url(#filter0_d_2001_2)">
+<path d="M399 258.699C432.333 277.944 432.333 326.056 399 345.301L268.5 420.646C235.167 439.891 193.5 415.834 193.5 377.344L193.5 226.656C193.5 188.166 235.167 164.11 268.5 183.355L399 258.699Z" fill="url(#paint0_linear_2001_2)" fill-opacity="0.5" shape-rendering="crispEdges"/>
+</g>
+<defs>
+<filter id="filter0_d_2001_2" x="188.5" y="171.581" width="250.5" height="270.838" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="5" dy="5"/>
+<feGaussianBlur stdDeviation="5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2001_2"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_2001_2" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_2001_2" x1="287" y1="115" x2="287" y2="489" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0066FF"/>
+<stop offset="1" stop-color="#002C6D"/>
+</linearGradient>
+</defs>
+</svg></span><span class="title">Drift</span><span class="badge" id="badge">IDLE</span><button class="quick" id="quick" type="button" aria-label="Open Picture-in-Picture">PiP ↗</button><button class="tiny" id="min" type="button" aria-label="Minimize controls">−</button><button class="tiny" id="close" type="button" aria-label="Close Drift">×</button></header>
     <div class="body" id="body"><h2 id="heading">Video PiP</h2><div class="site" id="site"></div><label class="mode-row">Mode<select id="mode"><option value="video">Video</option><option value="feed">Shorts & reels</option></select></label><button class="primary" id="pip" type="button">Open PiP</button>
     <div class="nav" id="navigation"><button id="previous" type="button">↑ Previous</button><button id="next" type="button">Next ↓</button></div>
     <div class="auto" id="autoWrap"><label class="check"><input id="auto" type="checkbox"> Auto advance in PiP</label>

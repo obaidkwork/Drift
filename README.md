@@ -1,14 +1,16 @@
 # Drift — Video & Shorts PiP
-**0.2.0 first public release** | Chrome and Microsoft Edge (Manifest V3)
+
+<img src="branding/drift-logo.svg" width="96" alt="Drift logo">
+**0.2.1** | Chrome and Microsoft Edge (Manifest V3)
 
 Drift uses the browser's native picture-in-picture (PiP) API to float a
 video you are already watching. Short-video mode can advance the underlying
-page on a clip's end, loop, or selected playback interval. Previously named FloatFlow during development. This release adds
+page on a clip's end, loop, or selected playback interval. Previously named FloatFlow during development. Drift includes
 native Previous/Next track actions and automatically appears minimized on
 pages with a visible video. There is no media download, copying, recording,
 tracking, or data transfer.
 
-## Upgrade from 0.1
+## Upgrade from 0.1 or 0.2.0
 1. Exit any active FloatFlow / Drift floating player.
 2. Extract this ZIP and copy the contents of the new **Drift** folder
    over the existing unpacked extension folder (formerly FloatFlow).
@@ -77,7 +79,7 @@ No accounts, data collection, requests to external servers, browsing
 history or external dependencies.
 
 ## QA
-21 automated Node tests pass. They cover mocked native PiP actions,
+21 automated Node tests pass. The 0.2.1 branding patch retains the same playback behavior. They cover mocked native PiP actions,
 minimized automatic detection, no-video pages, normal and short modes,
 scroll, interval and loop handling, and closing or denied PiP. Actual
 native Chrome/Edge track-button rendering and current live-site behavior
