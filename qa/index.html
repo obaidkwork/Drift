@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drift synthetic test feed</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#111;color:white;font:16px system-ui,sans-serif;scroll-snap-type:y mandatory}section{height:100vh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}video{height:80vh;max-width:90vw;aspect-ratio:9/16;background:#222;border-radius:12px}p{margin:0;text-align:center;color:#ccc}header{position:fixed;top:10px;left:10px;padding:9px;background:#20202b;border-radius:6px;max-width:35vw;z-index:5;font-size:12px} 
+</style></head><body><header>Drift QA • Silent synthetic video feed.<br>Tap the extension, choose Shorts & reels, then Open PiP. Test auto advance and next/previous.</header>
+<section><video controls loop muted playsinline preload="metadata" src="clip-1.webm"></video><p>Clip 1 · purple</p></section>
+<section><video controls loop muted playsinline preload="metadata" src="clip-2.webm"></video><p>Clip 2 · teal</p></section>
+<section><video controls loop muted playsinline preload="metadata" src="clip-3.webm"></video><p>Clip 3 · orange</p></section>
+<script>
+const videos=[...document.querySelectorAll('video')];
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.intersectionRatio>.75){for(const v of videos)if(v!==entry.target)v.pause();entry.target.play().catch(()=>{});}
+  }
+},{threshold:[.75]});
+videos.forEach(v=>observer.observe(v));
+</script>
+</body></html>
