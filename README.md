@@ -1,96 +1,104 @@
-# Drift — Video & Shorts PiP
+<div align="center">
+  <img src="branding/drift-logo.svg" width="128" alt="Drift logo">
+  <h1>Drift</h1>
+  <p><strong>Keep watching. Keep moving.</strong></p>
+  <p>Picture-in-picture for videos, Shorts, Reels and more.</p>
+  <p><a href="https://github.com/obaidkwork/Drift/releases/latest"><strong>Download the latest release</strong></a> · <a href="PRIVACY.md">Privacy policy</a></p>
+</div>
 
-<img src="branding/drift-logo.svg" width="96" alt="Drift logo">
-**0.2.1** | Chrome and Microsoft Edge (Manifest V3)
+## Meet Drift
 
-Drift uses the browser's native picture-in-picture (PiP) API to float a
-video you are already watching. Short-video mode can advance the underlying
-page on a clip's end, loop, or selected playback interval. Previously named FloatFlow during development. Drift includes
-native Previous/Next track actions and automatically appears minimized on
-pages with a visible video. There is no media download, copying, recording,
-tracking, or data transfer.
+Drift is a lightweight browser extension that keeps the video you're already
+watching in an always-on-top window while you browse, work, or multitask.
+Unlike regular video PiP, Drift also offers a short-video feed mode: move to
+the previous or next clip, or let the feed advance automatically.
 
-## Upgrade from 0.1 or 0.2.0
-1. Exit any active FloatFlow / Drift floating player.
-2. Extract this ZIP and copy the contents of the new **Drift** folder
-   over the existing unpacked extension folder (formerly FloatFlow).
-3. Open your browser's Extensions page and press Reload on Drift.
-   Accept the new site access permission if you want automatic startup.
-4. Refresh the video page. Do not load FloatFlow and Drift simultaneously.
+Designed for Chrome and Microsoft Edge, Drift works locally with native
+browser video and picture-in-picture features. There's no account, tracking,
+recording, or media download service.
 
-## Fresh install
-1. Extract the ZIP to a folder you intend to keep.
-2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
-3. Enable Developer mode, choose **Load unpacked**, then select the
-   **Drift** folder containing `manifest.json`.
-4. Your browser may warn that Drift can access webpages. The auto-start
-   feature requires site access. The extension only detects and controls
-   video elements; it does not send anything anywhere.
-5. Pin Drift to the toolbar if you prefer, but it is no longer required.
+## Features
 
-This is not a store-published extension. You can remove it or restrict its
-site access at any time from the Extensions page. Do not disable browser
-protections.
+| Feature | What it does |
+| --- | --- |
+| Floating video | Opens the browser's resizable picture-in-picture player. |
+| Short-form mode | Navigates supported YouTube Shorts, Instagram Reels, TikTok, and Facebook Reels feeds. |
+| Previous / Next | Uses native media-session actions in the floating player where Chromium supports them. |
+| Auto advance | Moves to the next clip at the end or after 15, 30, or 60 seconds of playback. |
+| Automatic startup | A small minimized bar appears on pages with a visible, loaded video. |
+| Private by design | No data collection, accounts, analytics, external code, or requests to a Drift server. |
 
-## Use
-- Open a webpage with a visible, loaded video. A minimized Drift bar
-  appears automatically at the lower right. Click **PiP ↗** to open native
-  picture-in-picture. A click is required for the ordinary native PiP request.
-- On YouTube Shorts, Instagram Reels, TikTok and Facebook Reels, it selects
-  short-video mode automatically. On other pages, normal video mode is the
-  default. Expand the bar with + to switch modes or configure auto advance.
-- Auto advance in short-video mode runs only when Drift's floating
-  player is active. Select End of video or 15 / 30 / 60 seconds of played
-  video time. Disable it any time.
-- Native Previous/Next track actions are registered for short-video PiP.
-  Hover over the native player to reveal buttons when supported by the
-  browser (the actual control visibility belongs to Chromium). The on-page
-  Previous/Next buttons are still available from the expanded panel.
-- Use the native PiP window's ordinary playback controls, resize, or move it.
-  Close PiP or the panel to stop automatic scrolling. Closing the panel
-  dismisses it for that document; use the toolbar to reopen or refresh.
-- Ordinary Video PiP does not auto-scroll or override track actions.
+## Installation
 
-## Browser/site limitations
-- PiP must be permitted by the document and video. Drift never attempts
-  to override site restrictions or bypass protected media.
-- The browser controls the native window, its shape and track-button
-  visibility; some sites overwrite their Media Session handlers. If the
-  old video element is removed or a fresh browser gesture is needed,
-  Drift pauses auto advance and asks you to reopen PiP.
-- On-page navigation uses limited selectors and scrollable video containers.
-  The site-specific implementations are best-effort; layouts can change.
-- Cross-origin iframe players, non-video players, indefinite live streams,
-  unusual Chromium variants, and Firefox/Safari need further testing.
-- No automatic opening of the actual native PiP window on page load:
-  ordinary PiP requires user activation. Background-tab throttling may
-  delay an advance.
-- The Previous/Next Media Session actions are set only in active feed
-  playback, and cleared on close. A site's own track-button handlers may
-  need page reload to resume if the site does not re-register them.
+### Packaged extension
 
-## Permissions
-Automatic mode uses declarative content scripts on HTTP/HTTPS pages, which
-requires site access. The detector listens for video metadata/play events
-and checks visible video elements; it does not continuously scan pages with
-no video. `activeTab` and `scripting` support explicit toolbar activation
-as well. You may limit site access to selected video sites in your browser.
-No accounts, data collection, requests to external servers, browsing
-history or external dependencies.
+[GitHub Releases](https://github.com/obaidkwork/Drift/releases/latest) provides
+the developer-signed Chromium **.crx** package. Direct installation of
+non-store CRX files is restricted by Chrome on Windows and macOS and by
+some Edge configurations. Do not disable browser security to install it.
+The Chrome Web Store and Microsoft Edge Add-ons listings are not live yet.
 
-## QA
-21 automated Node tests pass. The 0.2.1 branding patch retains the same playback behavior. They cover mocked native PiP actions,
-minimized automatic detection, no-video pages, normal and short modes,
-scroll, interval and loop handling, and closing or denied PiP. Actual
-native Chrome/Edge track-button rendering and current live-site behavior
-still need validation.
+### Load unpacked (Chrome / Edge on Windows, macOS or Linux)
 
-For manual QA, use the included silent synthetic video feed in **QA**:
-run `python -m http.server 8765` from that folder if Python is installed,
-then open `http://localhost:8765` in your browser. The automatic panel
-should appear minimized. Expand, switch to Shorts & reels, enter PiP
-and hover over the native window to check Previous/Next. Verify auto
-advance across the three clips. Stop the server with Ctrl+C.
+1. Download the tagged **Source code** archive on the release page and extract it,
+   or clone this repository.
+2. Open `chrome://extensions` or `edge://extensions`.
+3. Enable Developer mode, choose **Load unpacked**, and select the
+   **extension** folder containing `manifest.json`.
+4. Allow site access for automatic video detection, or restrict access to
+   the sites where you want Drift to operate.
 
-Developer source is in Drift. With Node installed, run from the
-archive root: `node --test QA/tests/*.test.cjs`. No build step.
+To upgrade an existing unpacked Drift or FloatFlow installation, replace
+the old extension folder's contents with the new `extension` folder's
+contents, reload the extension, and refresh the video page.
+
+## How to use
+
+- Visit a page with a visible video. The minimized Drift bar appears
+  automatically at the bottom right.
+- Click **PiP ↗** to float the video. The native browser API needs a
+  user gesture; Drift doesn't open floating windows unsolicited.
+- On supported short-form feeds, the extension selects Shorts & reels mode.
+  Expand the bar with **+** to switch modes, change the interval, or use
+  the on-page Previous / Next controls.
+- Hover over the native PiP window for browser-provided controls. Closing
+  PiP or the panel stops automatic navigation.
+
+## Browser compatibility
+
+Drift targets Manifest V3 Chromium browsers. The floating window, supported
+controls and site navigation depend on the browser and site. Some sites may
+require a fresh click when a video is replaced; cross-origin iframe and
+non-HTML-video players are not supported. Firefox and Safari are not
+supported at this time. DRM and site PiP restrictions are respected.
+
+## Permissions and privacy
+
+Automatic detection requires access to HTTP and HTTPS pages. Drift checks
+visible video elements and media events locally to operate its controls.
+It never sends browsing activity or video information to a Drift server.
+The `activeTab` and `scripting` permissions support explicit toolbar use
+when automatic access is restricted. Read the [Privacy Policy](PRIVACY.md).
+
+## Development
+
+- `extension/` — complete extension source.
+- `branding/` — original logo artwork.
+- `tests/` — automated navigation and mocked PiP behavior tests.
+- `qa/` — a standalone silent synthetic feed for manual testing.
+
+Run `node --test tests/*.test.cjs` with Node.js.
+The 21 automated tests verify logic and mocked browser interactions; live
+site behavior can differ. For manual QA, run `python -m http.server 8765`
+from the `qa` folder and open `http://localhost:8765`.
+
+For a developer-signed package, install Python's `cryptography` package,
+then run `python scripts/package.py --key /path/to/private-rsa-key.pem`.
+Keep that key private and outside this repository. The build produces a CRX
+and a separate ZIP for official store submission. Verify the CRX using
+`python scripts/verify-crx.py dist/Drift-v0.2.2.crx`.
+
+## Project
+
+Developed by [Obaid K.](https://github.com/obaidkwork).
+Public project source and release history are available here on GitHub.

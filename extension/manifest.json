@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Drift \u2014 Video & Shorts PiP",
   "short_name": "Drift",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Open a minimized floating-video controller automatically, with native PiP and short-video navigation.",
   "permissions": [
     "activeTab",
